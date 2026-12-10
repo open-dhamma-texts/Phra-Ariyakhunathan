@@ -4,46 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <style>
     html { scroll-behavior: smooth; }
-    .custom-search-box { margin-bottom: 2em; position: relative; }
-    .custom-search-input {
-      width: 100%; padding: 12px 16px; font-size: 16px;
-      border-radius: 8px; border: 1px solid #d0d7de;
-      background: #ffffff; color: #24292f; box-sizing: border-box;
+    body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 18px;
+      line-height: 1.85;
+      background-color: #dcd7c9;
+      color: #141210;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s, color 0.2s;
     }
-    body.dark-mode .custom-search-input {
-      background: #161b22; color: #c9d1d9; border-color: #30363d;
+    .container-lg {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px;
     }
-    .search-status { margin-top: 10px; font-size: 0.9em; opacity: 0.8; }
-    .search-result-item {
-      padding: 16px 0; border-bottom: 1px solid #eaecef;
+    a { color: #663300; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3, h4 { color: #000000; }
+    h1 { font-size: 1.9em; margin-top: 1.5em; }
+    h2 {
+      font-size: 1.5em;
+      margin-top: 1.4em;
+      border-bottom: 1px solid #bfb8a6;
+      padding-bottom: 0.3em;
     }
-    body.dark-mode .search-result-item { border-bottom-color: #21262d; }
-    .search-result-chapter {
-      font-size: 1.2em; font-weight: bold; text-decoration: none; display: block; margin-bottom: 6px;
+    h3 { font-size: 1.35em; margin-top: 1.2em; }
+    h4 { font-size: 1.15em; margin-top: 1.0em; }
+    blockquote {
+      color: #383229;
+      border-left: 4px solid #a89f8d;
+      padding-left: 1em;
+      margin-left: 0;
     }
-    .search-sub-item { margin-left: 16px; margin-top: 8px; }
-    .search-sub-title { font-weight: bold; font-size: 0.95em; text-decoration: none; display: block; }
-    .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
-    mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
-    body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
-    .download-btn {
-      padding: 4px 12px;
-      font-size: 0.85em;
+    .theme-toggle, .download-btn {
+      padding: 6px 14px;
+      font-size: 14px;
+      cursor: pointer;
       border-radius: 6px;
       background-color: #cfc9b8;
       border: 1px solid #b5ae9c;
-      color: #141210 !important;
-      text-decoration: none !important;
+      color: #141210;
+      font-family: 'Sarabun', sans-serif;
+      font-weight: 600;
       display: inline-block;
     }
-    body.dark-mode .download-btn {
+    body.dark-mode {
+      background-color: #1c1b18;
+      color: #e2dac9;
+    }
+    body.dark-mode a { color: #e0a958; font-weight: normal; }
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 { color: #f2ece1; }
+    body.dark-mode h2 { border-bottom-color: #33302b; }
+    body.dark-mode blockquote {
+      color: #c7bfb0;
+      border-left-color: #6e6759;
+    }
+    body.dark-mode .theme-toggle, body.dark-mode .download-btn {
       border-color: #3d3932;
       background-color: #262420;
-      color: #e2dac9 !important;
+      color: #e2dac9;
     }
+    .custom-search-box { margin-bottom: 2em; position: relative; }
+    .custom-search-input {
+      width: 100%; padding: 12px 16px; font-size: 16px;
+      border-radius: 8px; border: 1px solid #b5ae9c;
+      background-color: #e8e4d8; color: #141210;
+      font-family: 'Sarabun', sans-serif; box-sizing: border-box;
+    }
+    body.dark-mode .custom-search-input {
+      background-color: #262420; color: #e2dac9; border-color: #3d3932;
+    }
+    .search-status { margin-top: 10px; font-size: 0.9em; opacity: 0.85; }
+    .search-result-item {
+      padding: 16px 0; border-bottom: 1px solid #bfb8a6;
+    }
+    body.dark-mode .search-result-item { border-bottom-color: #33302b; }
+    .search-result-chapter {
+      font-size: 1.2em; font-weight: bold; display: block; margin-bottom: 6px;
+    }
+    .book-badge {
+      display: inline-block; font-size: 0.78em; padding: 2px 8px;
+      border-radius: 4px; background-color: #cfc9b8; color: #141210;
+      margin-bottom: 4px; font-weight: bold;
+    }
+    body.dark-mode .book-badge { background-color: #33302b; color: #e0a958; }
+    .search-sub-item { margin-left: 16px; margin-top: 8px; }
+    .search-sub-title { font-weight: bold; font-size: 0.95em; display: block; }
+    .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
+    mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
+    body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
     @keyframes targetFlash {
       0% { background-color: rgba(227, 179, 65, 0.45); }
       100% { background-color: transparent; }
@@ -56,19 +108,19 @@
   </style>
 </head>
 <body>
-  <div class="container-lg px-3 my-5 markdown-body">
-    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; padding-bottom: 1em; border-bottom: 1px solid #30363d;">
+  <div class="container-lg markdown-body">
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; padding-bottom: 1em; border-bottom: 1px solid #bfb8a6;">
       <div>
-        <a href="/" style="font-size: 0.9em; text-decoration: none; opacity: 0.85;">← ห้องสมุดธรรมะ</a>
+        <a href="/" style="font-size: 0.9em; opacity: 0.85;">← ห้องสมุดธรรมะ</a>
         <div style="font-size: 1.6em; font-weight: bold; margin-top: 4px;">
-          <a href="{{ '/' | relative_url }}" style="text-decoration: none;">คัมภีร์วิสุทธิมรรค</a>
+          <a href="{{ '/' | relative_url }}">พระอริยคุณาธาร (ปุสฺโส เส็ง)</a>
         </div>
       </div>
       <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
     </header>
     
     <div class="custom-search-box">
-      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม... (เช่น อาโปกสิณ)">
+      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาหัวข้อธรรม, หลักสมาธิ... (เช่น ทิพยอำนาจ, อภิญญา)">
       <div id="search-status" class="search-status"></div>
       <div id="search-results"></div>
     </div>
@@ -78,7 +130,8 @@
         <a href="{{ site.github.repository_url }}/raw/main/{{ page.path }}" 
            download="{{ page.name }}" 
            target="_blank"
-           class="download-btn">
+           class="download-btn"
+           style="font-size: 0.85em; padding: 4px 12px; text-decoration: none;">
           📥 ดาวน์โหลดไฟล์ต้นฉบับ (.md)
         </a>
       </div>
@@ -93,6 +146,17 @@
     fontLink.rel = 'stylesheet';
     fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap';
     document.head.appendChild(fontLink);
+
+    const SUB_BOOKS = {
+      "thipphaya-amnat": "ทิพยอำนาจ"
+    };
+
+    function getBookTitle(url) {
+      for (const [folder, title] of Object.entries(SUB_BOOKS)) {
+        if (url.includes(folder)) return title;
+      }
+      return "ผลงานนิพนธ์พระอริยคุณาธาร";
+    }
 
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
@@ -148,9 +212,9 @@
               const h1 = trimmed.match(/^#\s+(.+)/);
               const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
               if (h1) {
-                chapterTitle = h1[1].replace(/\[\^[^\]]+\]/g, '').trim();
+                chapterTitle = h1[1].replace(/\[\^[^\]]+\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
               } else if (hSub) {
-                const cleanSub = hSub[1].replace(/\[\^[^\]]+\]/g, '').trim();
+                const cleanSub = hSub[1].replace(/\[\^[^\]]+\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
                 if (chapterTitle === item.name.replace('.md', '')) {
                   chapterTitle = cleanSub;
                 }
@@ -165,7 +229,7 @@
               }
             });
             if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-            return { url: item.url, chapterTitle, sections };
+            return { bookTitle: getBookTitle(item.url), url: item.url, chapterTitle, sections };
           });
       });
 
@@ -187,7 +251,9 @@
       searchResults.innerHTML = '';
       if (!q) { searchStatus.textContent = ''; return; }
 
+      const currentBook = getBookTitle(window.location.pathname);
       const matches = [];
+
       searchIndex.forEach(doc => {
         let score = 0;
         const matchedSubs = [];
@@ -208,12 +274,15 @@
         });
 
         if (score > 0) {
-          matches.push({ url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
+          if (currentBook !== "ผลงานนิพนธ์พระอริยคุณาธาร" && doc.bookTitle === currentBook) {
+            score += 1000;
+          }
+          matches.push({ bookTitle: doc.bookTitle, url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
         }
       });
 
       matches.sort((a, b) => b.score - a.score);
-      searchStatus.textContent = matches.length ? `พบ ${matches.length} ปริจเฉทสำหรับคำว่า "${q}"` : `ไม่พบคำว่า "${q}" ในคัมภีร์`;
+      searchStatus.textContent = matches.length ? `พบ ${matches.length} แห่งสำหรับคำว่า "${q}"` : `ไม่พบคำว่า "${q}" ในคลังคำสอน`;
 
       matches.forEach(m => {
         const div = document.createElement('div');
@@ -228,7 +297,11 @@
             </div>
           `;
         }).join('');
-        div.innerHTML = `<a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml}`;
+        div.innerHTML = `
+          <span class="book-badge">${m.bookTitle}</span>
+          <a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>
+          ${subHtml}
+        `;
         searchResults.appendChild(div);
       });
     });
