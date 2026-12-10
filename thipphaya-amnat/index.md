@@ -4,7 +4,7 @@ title: ทิพยอำนาจ - พระอริยคุณาธาร 
 ---
 
 <div align="center">
-  <img src="./images/Cover.jpg" width="220" alt="หน้าปกหนังสือทิพยอำนาจ">
+  <img src="./images/cover.jpg" width="220" alt="หน้าปกหนังสือทิพยอำนาจ">
   <h1>ทิพยอำนาจ</h1>
   <h3>พระอริยคุณาธาร (ปุสฺโส เส็ง)</h3>
 </div>
