@@ -1,3 +1,7 @@
+title: พระอริยคุณาธาร (ปุสฺโส เส็ง)
+description: คลังผลงานนิพนธ์และหนังสือธรรมะของพระอริยคุณาธาร (ปุสฺโส เส็ง)
 theme: jekyll-theme-primer
-title: ทิพยอำนาจ
-repository: open-dhamma-texts/thipphaya-amnat-md
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
