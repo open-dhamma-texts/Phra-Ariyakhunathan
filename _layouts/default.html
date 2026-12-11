@@ -39,6 +39,19 @@
       padding-left: 1em;
       margin-left: 0;
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5em 0;
+    }
+    th, td {
+      border: 1px solid #b5ae9c;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th { background-color: #cfc9b8; }
+    tr { background-color: #e8e4d8; }
+    tr:nth-child(2n) { background-color: #d4cebe; }
     .theme-toggle, .download-btn {
       padding: 6px 14px;
       font-size: 14px;
@@ -62,6 +75,10 @@
       color: #c7bfb0;
       border-left-color: #6e6759;
     }
+    body.dark-mode th, body.dark-mode td { border-color: #3d3932; }
+    body.dark-mode th { background-color: #33302b; }
+    body.dark-mode tr { background-color: #262420; }
+    body.dark-mode tr:nth-child(2n) { background-color: #1f1d1a; }
     body.dark-mode .theme-toggle, body.dark-mode .download-btn {
       border-color: #3d3932;
       background-color: #262420;
